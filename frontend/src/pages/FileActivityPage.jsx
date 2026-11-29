@@ -140,10 +140,10 @@ const FileActivityPage = () => {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
           <div className="section-title" style={{ margin: 0 }}>File Access Activity</div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button className="btn" style={{ borderColor: filter === 'all' ? '#4A90E2' : undefined }} onClick={() => setFilter('all')}>All</button>
+            <button className="btn" style={{ borderColor: filter === 'all' ? 'var(--signal-cyan)' : undefined }} onClick={() => setFilter('all')}>All</button>
             <button className="btn" style={{ borderColor: filter === 'suspicious' ? 'var(--sev-critical)' : undefined }} onClick={() => setFilter('suspicious')}>Suspicious Only</button>
             <button className="btn" onClick={handleCopy} disabled={events.length === 0} title="Copy the table to the clipboard">
-              {copied ? <Check size={15} color="#059669" /> : <Copy size={15} />}
+              {copied ? <Check size={15} color="var(--signal-teal)" /> : <Copy size={15} />}
               {copied ? 'Copied' : 'Copy'}
             </button>
             <button className="btn btn-primary" onClick={handleDownload} disabled={events.length === 0} title="Download the table as a CSV file">
@@ -163,7 +163,7 @@ const FileActivityPage = () => {
             Clear simulated
           </button>
           {notice && (
-            <span style={{ fontSize: 12.5, fontFamily: 'var(--font-mono)', color: notice.type === 'ok' ? '#059669' : 'var(--sev-critical)' }}>
+            <span style={{ fontSize: 12.5, fontFamily: 'var(--font-mono)', color: notice.type === 'ok' ? 'var(--signal-teal)' : 'var(--sev-critical)' }}>
               {notice.text}
             </span>
           )}
@@ -179,7 +179,7 @@ const FileActivityPage = () => {
                   onChange={toggleAll}
                   disabled={events.length === 0}
                   aria-label="Select all events"
-                  style={{ accentColor: '#4A90E2' }}
+                  style={{ accentColor: 'var(--signal-cyan)' }}
                 />
               </th>
               <th>Date/Time</th><th>User</th><th>File</th><th>Sensitivity</th><th>Action</th><th>Location</th><th>Risk</th><th style={{ width: 44 }} />
@@ -194,7 +194,7 @@ const FileActivityPage = () => {
                     checked={selected.has(e._id)}
                     onChange={() => toggleOne(e._id)}
                     aria-label={`Select ${e.fileName}`}
-                    style={{ accentColor: '#4A90E2' }}
+                    style={{ accentColor: 'var(--signal-cyan)' }}
                   />
                 </td>
                 <td className="mono-cell">{e.date} {e.time}</td>

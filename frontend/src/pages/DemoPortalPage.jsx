@@ -660,23 +660,23 @@ const DemoPortalPage = () => {
             gap: 8,
             background:
               statusMessage.type === 'error'
-                ? '#FEF2F2'
+                ? 'rgba(239, 68, 68, 0.15)'
                 : statusMessage.type === 'warning'
-                ? '#FFFBEB'
-                : '#ECFDF5',
+                ? 'rgba(245, 158, 11, 0.15)'
+                : 'rgba(34, 197, 94, 0.15)',
             border: `1px solid ${
               statusMessage.type === 'error'
-                ? '#FECACA'
+                ? 'rgba(239, 68, 68, 0.35)'
                 : statusMessage.type === 'warning'
-                ? '#FDE68A'
-                : '#A7F3D0'
+                ? 'rgba(245, 158, 11, 0.35)'
+                : 'rgba(34, 197, 94, 0.35)'
             }`,
             color:
               statusMessage.type === 'error'
-                ? '#B91C1C'
+                ? '#EF4444'
                 : statusMessage.type === 'warning'
-                ? '#B45309'
-                : '#047857',
+                ? '#F59E0B'
+                : '#22C55E',
           }}
         >
           {statusMessage.type === 'error' ? <XCircle size={16} /> : <CheckCircle2 size={16} />}
@@ -737,7 +737,7 @@ const DemoPortalPage = () => {
                           style={{
                             fontSize: 10,
                             padding: '2px 6px',
-                            background: '#F0F4F8',
+                            background: '#101B2D',
                             color: sc.tagColor,
                             border: `1px solid ${sc.tagColor}`,
                             marginBottom: 4,
@@ -765,7 +765,7 @@ const DemoPortalPage = () => {
                           border: '1px solid var(--line)',
                         }}
                       >
-                        <div style={{ color: '#2563EB', fontWeight: 600, marginBottom: 3 }}>
+                        <div style={{ color: 'var(--signal-cyan)', fontWeight: 600, marginBottom: 3 }}>
                           📥 Simulated Input:
                         </div>
                         <div style={{ color: 'var(--text-high)' }}>
@@ -787,7 +787,7 @@ const DemoPortalPage = () => {
                           border: '1px solid var(--line)',
                         }}
                       >
-                        <div style={{ color: '#B45309', fontWeight: 600, marginBottom: 3 }}>
+                        <div style={{ color: '#F59E0B', fontWeight: 600, marginBottom: 3 }}>
                           ⚙️ Detection Logic:
                         </div>
                         <div style={{ color: 'var(--text-mid)' }}>{sc.detectionLogic}</div>
@@ -801,7 +801,7 @@ const DemoPortalPage = () => {
                           border: '1px solid var(--line)',
                         }}
                       >
-                        <div style={{ color: '#047857', fontWeight: 600, marginBottom: 3 }}>
+                        <div style={{ color: '#22C55E', fontWeight: 600, marginBottom: 3 }}>
                           📤 Expected Outcome:
                         </div>
                         <div style={{ color: 'var(--text-high)' }}>{sc.expectedOutput}</div>
@@ -819,12 +819,12 @@ const DemoPortalPage = () => {
                           marginBottom: 10,
                           fontSize: 11.5,
                           fontFamily: 'var(--font-mono)',
-                          background: res.success ? '#ECFDF5' : '#FEF2F2',
-                          border: `1px solid ${res.success ? '#A7F3D0' : '#FECACA'}`,
+                          background: res.success ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                          border: `1px solid ${res.success ? 'rgba(34, 197, 94, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`,
                           color: 'var(--text-hi)',
                         }}
                       >
-                        <div style={{ fontWeight: 600, color: res.success ? '#047857' : '#B91C1C', marginBottom: 2 }}>
+                        <div style={{ fontWeight: 600, color: res.success ? '#22C55E' : '#EF4444', marginBottom: 2 }}>
                           {res.success ? '✓ Scenario Executed Successfully' : '✗ Execution Failed'}
                         </div>
                         <div>{res.message}</div>
@@ -832,7 +832,7 @@ const DemoPortalPage = () => {
                           <div style={{ marginTop: 4, display: 'flex', gap: 12, alignItems: 'center' }}>
                             <span>Risk Score: <strong>{res.riskScore}/100</strong></span>
                             <span>Alert: <strong>{res.alertRaised ? res.alertType : 'None'}</strong></span>
-                            <span>Email: <strong style={{ color: '#2563EB' }}>{res.emailStatus}</strong></span>
+                            <span>Email: <strong style={{ color: 'var(--signal-cyan)' }}>{res.emailStatus}</strong></span>
                           </div>
                         )}
                       </div>

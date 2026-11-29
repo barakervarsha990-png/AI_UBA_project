@@ -69,12 +69,12 @@ const Sidebar = () => {
 
       <div className="sidebar-footer">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 10px', marginBottom: 8 }}>
-          <Radar size={16} color={isManagerOrAdmin ? '#4A90E2' : '#059669'} />
+          <Radar size={16} color={isManagerOrAdmin ? '#38BDF8' : '#2DD4BF'} />
           <div style={{ overflow: 'hidden' }}>
-            <div style={{ fontSize: 12.5, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ fontSize: 12.5, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', color: 'var(--text-hi)' }}>
               {user?.fullName || user?.username}
             </div>
-            <div style={{ fontSize: 10, color: 'var(--text-low)', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontSize: 10, color: 'var(--signal-cyan)', fontFamily: 'var(--font-mono)' }}>
               {roleLabel}
             </div>
           </div>

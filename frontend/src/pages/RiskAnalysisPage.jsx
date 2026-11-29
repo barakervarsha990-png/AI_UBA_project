@@ -3,15 +3,15 @@ import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend, BarChart, Ba
 import api from '../services/api';
 import SeverityBadge from '../components/SeverityBadge';
 
-const SEV_COLORS = { LOW: '#059669', MEDIUM: '#D97706', HIGH: '#EA580C', CRITICAL: '#DC2626' };
+const SEV_COLORS = { LOW: '#22C55E', MEDIUM: '#F59E0B', HIGH: '#EF4444', CRITICAL: '#EF4444' };
 
 const chartTooltipStyle = {
-  background: '#FFFFFF',
-  border: '1px solid #E5E7EB',
+  background: '#17243A',
+  border: '1px solid #26364D',
   borderRadius: 8,
   fontSize: 12,
-  color: '#26374A',
-  boxShadow: '0 4px 6px -1px rgba(38, 55, 74, 0.08)',
+  color: '#F8FAFC',
+  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.6)',
 };
 
 const RiskAnalysisPage = () => {
@@ -54,7 +54,7 @@ const RiskAnalysisPage = () => {
               <XAxis dataKey="_id" tick={{ fill: 'var(--text-low)', fontSize: 11 }} />
               <YAxis tick={{ fill: 'var(--text-low)', fontSize: 11 }} />
               <Tooltip contentStyle={chartTooltipStyle} />
-              <Bar dataKey="count" fill="var(--primary, #A7C7E7)" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="count" fill="var(--signal-cyan)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

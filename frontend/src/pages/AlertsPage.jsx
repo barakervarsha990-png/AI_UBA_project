@@ -103,9 +103,9 @@ const AlertsPage = () => {
             padding: '12px 16px',
             borderRadius: 8,
             marginBottom: 16,
-            background: emailBanner.type === 'success' ? '#ECFDF5' : '#FEF2F2',
-            border: `1px solid ${emailBanner.type === 'success' ? '#A7F3D0' : '#FECACA'}`,
-            color: emailBanner.type === 'success' ? '#065F46' : '#991B1B',
+            background: emailBanner.type === 'success' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+            border: `1px solid ${emailBanner.type === 'success' ? 'rgba(34, 197, 94, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`,
+            color: emailBanner.type === 'success' ? '#22C55E' : '#EF4444',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -126,7 +126,7 @@ const AlertsPage = () => {
                   href={emailBanner.previewUrl}
                   target="_blank"
                   rel="noreferrer"
-                  style={{ color: '#2563EB', textDecoration: 'underline', fontWeight: 600 }}
+                  style={{ color: '#38BDF8', textDecoration: 'underline', fontWeight: 600 }}
                 >
                   View Accepted Email Preview Online &rarr;
                 </a>
@@ -224,17 +224,17 @@ const AlertsPage = () => {
                 <td style={{ fontSize: 11.5, color: 'var(--text-mid)', maxWidth: 280 }}>
                   {/* Detailed Policy Context */}
                   {a.expectedTimeWindow && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#B45309', marginBottom: 2 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#F59E0B', marginBottom: 2 }}>
                       <Clock size={11} /> Expected: {a.expectedTimeWindow} · Actual: {a.actualTime || 'Outside Window'}
                     </div>
                   )}
                   {a.detectedLocation && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#DC2626', marginBottom: 2 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#EF4444', marginBottom: 2 }}>
                       <MapPin size={11} /> Expected: {a.expectedLocation || 'Bengaluru, India'} &rarr; Detected: {a.detectedLocation}
                     </div>
                   )}
                   {a.fileCount && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#2563EB', marginBottom: 2 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#38BDF8', marginBottom: 2 }}>
                       <FileText size={11} /> Files: {a.fileCount} in 5min {a.fileNames?.length ? `(${a.fileNames.slice(0, 2).join(', ')})` : ''}
                     </div>
                   )}
@@ -251,7 +251,7 @@ const AlertsPage = () => {
                   {a.emailStatus === 'sent' && (
                     <span
                       className="badge"
-                      style={{ background: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', fontSize: 10.5 }}
+                      style={{ background: 'rgba(34, 197, 94, 0.12)', color: '#22C55E', border: '1px solid rgba(34, 197, 94, 0.3)', fontSize: 10.5 }}
                       title={`Delivered to: ${a.emailRecipient || 'Manager'}\nMessage ID: ${a.emailMessageId || 'N/A'}`}
                     >
                       ✓ SENT
@@ -261,7 +261,7 @@ const AlertsPage = () => {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                       <span
                         className="badge"
-                        style={{ background: '#F0F9FF', color: '#0369A1', border: '1px solid #BAE6FD', fontSize: 10.5 }}
+                        style={{ background: 'rgba(56, 189, 248, 0.12)', color: '#38BDF8', border: '1px solid rgba(56, 189, 248, 0.3)', fontSize: 10.5 }}
                       >
                         ✓ ACCEPTED
                       </span>
@@ -270,7 +270,7 @@ const AlertsPage = () => {
                           href={a.emailPreviewUrl}
                           target="_blank"
                           rel="noreferrer"
-                          style={{ fontSize: 10, color: '#2563EB', textDecoration: 'underline' }}
+                          style={{ fontSize: 10, color: '#38BDF8', textDecoration: 'underline' }}
                         >
                           View Email &rarr;
                         </a>
@@ -280,7 +280,7 @@ const AlertsPage = () => {
                   {a.emailStatus === 'simulated' && (
                     <span
                       className="badge"
-                      style={{ background: '#F1F5F9', color: '#475569', border: '1px solid #CBD5E1', fontSize: 10.5 }}
+                      style={{ background: 'rgba(100, 116, 139, 0.15)', color: '#94A3B8', border: '1px solid rgba(100, 116, 139, 0.3)', fontSize: 10.5 }}
                       title="SMTP credentials not set in backend/.env"
                     >
                       SIMULATED
@@ -290,7 +290,7 @@ const AlertsPage = () => {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <span
                         className="badge"
-                        style={{ background: '#FEF2F2', color: '#B91C1C', border: '1px solid #FECACA', fontSize: 10.5 }}
+                        style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#EF4444', border: '1px solid rgba(239, 68, 68, 0.35)', fontSize: 10.5 }}
                         title={a.emailError || 'Email delivery failed'}
                       >
                         FAILED
@@ -309,7 +309,7 @@ const AlertsPage = () => {
                   {(!a.emailStatus || a.emailStatus === 'pending') && (
                     <span
                       className="badge"
-                      style={{ background: '#FAF5FF', color: '#7E22CE', border: '1px solid #E9D5FF', fontSize: 10.5 }}
+                      style={{ background: 'rgba(139, 92, 246, 0.15)', color: '#A78BFA', border: '1px solid rgba(139, 92, 246, 0.35)', fontSize: 10.5 }}
                     >
                       PENDING
                     </span>

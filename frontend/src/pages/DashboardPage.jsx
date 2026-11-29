@@ -39,19 +39,19 @@ import SimulateButtons from '../components/SimulateButtons';
 import { useAlerts } from '../context/AlertContext';
 
 const chartTooltipStyle = {
-  background: '#FFFFFF',
-  border: '1px solid #E5E7EB',
+  background: '#17243A',
+  border: '1px solid #26364D',
   borderRadius: 8,
   fontSize: 12,
-  color: '#26374A',
-  boxShadow: '0 4px 6px -1px rgba(38, 55, 74, 0.08)',
+  color: '#F8FAFC',
+  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.6)',
 };
 
 const RISK_COLORS = {
-  LOW: '#059669',
-  MEDIUM: '#D97706',
-  HIGH: '#EA580C',
-  CRITICAL: '#DC2626',
+  LOW: '#22C55E',
+  MEDIUM: '#F59E0B',
+  HIGH: '#EF4444',
+  CRITICAL: '#EF4444',
 };
 
 const DashboardPage = () => {
@@ -237,10 +237,10 @@ const DashboardPage = () => {
               <Tooltip contentStyle={chartTooltipStyle} />
               <Bar dataKey="count" name="Violations" radius={[0, 4, 4, 0]}>
                 {suspiciousCategories.map((entry, index) => {
-                  let fill = '#EA580C';
-                  if (entry.category === 'Outside Login Window') fill = '#D97706';
-                  if (entry.category === 'Unauthorized Location') fill = '#DC2626';
-                  if (entry.category === 'Authentication Failure') fill = '#E11D48';
+                  let fill = '#EF4444';
+                  if (entry.category === 'Outside Login Window') fill = '#F59E0B';
+                  if (entry.category === 'Unauthorized Location') fill = '#EF4444';
+                  if (entry.category === 'Authentication Failure') fill = '#F43F5E';
                   return <Cell key={`susp-${index}`} fill={fill} />;
                 })}
               </Bar>
@@ -254,7 +254,7 @@ const DashboardPage = () => {
             <div className="section-title" style={{ margin: 0 }}>Location-Based Login Activity</div>
             <span
               className="badge"
-              style={{ background: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', fontSize: 10.5 }}
+              style={{ background: 'rgba(34, 197, 94, 0.12)', color: '#22C55E', border: '1px solid rgba(34, 197, 94, 0.3)', fontSize: 10.5 }}
             >
               Authorized: Bengaluru, India
             </span>
@@ -294,9 +294,9 @@ const DashboardPage = () => {
                           className="badge"
                           style={{
                             fontSize: 10,
-                            background: isAuth ? '#ECFDF5' : '#FEF2F2',
-                            color: isAuth ? '#047857' : '#B91C1C',
-                            border: `1px solid ${isAuth ? '#A7F3D0' : '#FECACA'}`,
+                            background: isAuth ? 'rgba(34, 197, 94, 0.12)' : 'rgba(239, 68, 68, 0.15)',
+                            color: isAuth ? '#22C55E' : '#EF4444',
+                            border: `1px solid ${isAuth ? 'rgba(34, 197, 94, 0.3)' : 'rgba(239, 68, 68, 0.35)'}`,
                           }}
                         >
                           {isAuth ? 'AUTHORIZED' : 'UNAUTHORIZED'}
@@ -320,7 +320,7 @@ const DashboardPage = () => {
             {fileStats.bulkDownloadsCount > 0 && (
               <span
                 className="badge"
-                style={{ background: '#FEF2F2', color: '#B91C1C', border: '1px solid #FECACA', fontSize: 10.5 }}
+                style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#EF4444', border: '1px solid rgba(239, 68, 68, 0.35)', fontSize: 10.5 }}
               >
                 {fileStats.bulkDownloadsCount} Mass Downloads Detected (&gt;10/5min)
               </span>
@@ -345,9 +345,10 @@ const DashboardPage = () => {
               <Bar dataKey="count" name="Files Accessed" radius={[3, 3, 0, 0]}>
                 {fileStats.bySensitivity.map((entry, index) => {
                   let fill = 'var(--primary)';
-                  if (entry._id === 'confidential') fill = '#EA580C';
-                  if (entry._id === 'restricted') fill = '#DC2626';
+                  if (entry._id === 'confidential') fill = '#F59E0B';
+                  if (entry._id === 'restricted') fill = '#EF4444';
                   if (entry._id === 'public') fill = 'var(--signal-cyan)';
+                  if (entry._id === 'internal') fill = 'var(--signal-teal)';
                   return <Cell key={`sens-${index}`} fill={fill} />;
                 })}
               </Bar>
@@ -442,22 +443,22 @@ const DashboardPage = () => {
                   <td><SeverityBadge level={a.severity} /></td>
                   <td>
                     {a.emailStatus === 'sent' && (
-                      <span className="badge" style={{ background: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', fontSize: 10 }}>
+                      <span className="badge" style={{ background: 'rgba(34, 197, 94, 0.12)', color: '#22C55E', border: '1px solid rgba(34, 197, 94, 0.3)', fontSize: 10 }}>
                         ✓ SENT
                       </span>
                     )}
                     {a.emailStatus === 'ethereal' && (
-                      <span className="badge" style={{ background: '#F0F9FF', color: '#0369A1', border: '1px solid #BAE6FD', fontSize: 10 }}>
+                      <span className="badge" style={{ background: 'rgba(56, 189, 248, 0.12)', color: '#38BDF8', border: '1px solid rgba(56, 189, 248, 0.3)', fontSize: 10 }}>
                         ✓ ACCEPTED
                       </span>
                     )}
                     {a.emailStatus === 'failed' && (
-                      <span className="badge" style={{ background: '#FEF2F2', color: '#B91C1C', border: '1px solid #FECACA', fontSize: 10 }}>
+                      <span className="badge" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#EF4444', border: '1px solid rgba(239, 68, 68, 0.35)', fontSize: 10 }}>
                         FAILED
                       </span>
                     )}
                     {(!a.emailStatus || a.emailStatus === 'pending') && (
-                      <span className="badge" style={{ background: '#FAF5FF', color: '#7E22CE', border: '1px solid #E9D5FF', fontSize: 10 }}>
+                      <span className="badge" style={{ background: 'rgba(139, 92, 246, 0.15)', color: '#A78BFA', border: '1px solid rgba(139, 92, 246, 0.35)', fontSize: 10 }}>
                         PENDING
                       </span>
                     )}
@@ -523,9 +524,9 @@ const DashboardPage = () => {
                         borderRadius: 4,
                         fontSize: 10.5,
                         fontFamily: 'var(--font-mono)',
-                        background: e.feedType === 'login' ? 'var(--secondary)' : '#FEF3C7',
-                        color: e.feedType === 'login' ? 'var(--text-hi)' : '#92400E',
-                        border: `1px solid ${e.feedType === 'login' ? 'var(--primary)' : '#FDE68A'}`,
+                        background: e.feedType === 'login' ? 'rgba(37, 99, 235, 0.18)' : 'rgba(45, 212, 191, 0.15)',
+                        color: e.feedType === 'login' ? '#38BDF8' : '#2DD4BF',
+                        border: `1px solid ${e.feedType === 'login' ? 'rgba(56, 189, 248, 0.35)' : 'rgba(45, 212, 191, 0.35)'}`,
                       }}
                     >
                       {e.feedType === 'login' ? 'AUTH' : 'FILE'}

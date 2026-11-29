@@ -118,8 +118,8 @@ const EmployeePortalPage = () => {
           flexWrap: 'wrap',
           gap: 14,
           marginBottom: 24,
-          background: '#FFFFFF',
-          border: '1px solid var(--line, #E5E7EB)',
+          background: 'var(--bg-card)',
+          border: '1px solid var(--line)',
           borderRadius: 12,
           padding: '18px 24px',
           boxShadow: 'var(--shadow-card)',
@@ -127,7 +127,7 @@ const EmployeePortalPage = () => {
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Building size={20} color="#2563EB" />
+            <Building size={20} color="var(--signal-cyan)" />
             <h1 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: 'var(--text-hi)' }}>
               Sentinel Enterprise Employee Workspace
             </h1>
@@ -148,7 +148,7 @@ const EmployeePortalPage = () => {
           <button
             className="btn btn-outline"
             onClick={logout}
-            style={{ fontSize: 12.5, padding: '6px 12px', display: 'flex', alignItems: 'center', gap: 6, borderColor: '#FECACA', color: '#DC2626' }}
+            style={{ fontSize: 12.5, padding: '6px 12px', display: 'flex', alignItems: 'center', gap: 6, borderColor: 'rgba(239, 68, 68, 0.4)', color: '#EF4444' }}
           >
             <LogOut size={13} /> Sign Out
           </button>
@@ -160,12 +160,12 @@ const EmployeePortalPage = () => {
         {/* Profile Card */}
         <div className="card">
           <div className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <User size={16} color="#2563EB" /> Employee Profile
+            <User size={16} color="var(--signal-cyan)" /> Employee Profile
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, fontSize: 13 }}>
             <div>
               <span className="label-sm">Employee ID</span>
-              <div className="mono" style={{ color: '#2563EB', fontWeight: 600 }}>{profile?.employeeId}</div>
+              <div className="mono" style={{ color: 'var(--signal-cyan)', fontWeight: 600 }}>{profile?.employeeId}</div>
             </div>
             <div>
               <span className="label-sm">Username</span>
@@ -185,7 +185,7 @@ const EmployeePortalPage = () => {
             </div>
             <div>
               <span className="label-sm">Assigned Location</span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#059669', fontWeight: 500 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#22C55E', fontWeight: 500 }}>
                 <MapPin size={13} /> {profile?.assignedLocation || 'Bengaluru, India'}
               </div>
             </div>
@@ -195,19 +195,19 @@ const EmployeePortalPage = () => {
         {/* Company Policy & Current Status */}
         <div className="card">
           <div className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Clock size={16} color="#7C3AED" /> Company Working Hours & Location Policy
+            <Clock size={16} color="#A78BFA" /> Company Working Hours & Location Policy
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, fontSize: 13, marginBottom: 14 }}>
             <div>
               <span className="label-sm">Current Company Time (IST)</span>
-              <div className="mono" style={{ fontSize: 15, fontWeight: 700, color: '#2563EB' }}>
+              <div className="mono" style={{ fontSize: 15, fontWeight: 700, color: 'var(--signal-cyan)' }}>
                 {currentTimeStr || '10:15:00 AM IST'}
               </div>
             </div>
             <div>
               <span className="label-sm">Permitted Login Window</span>
-              <div style={{ fontWeight: 600, color: '#D97706' }}>
+              <div style={{ fontWeight: 600, color: '#F59E0B' }}>
                 10:00 AM – 10:30 AM IST
               </div>
             </div>
@@ -217,7 +217,7 @@ const EmployeePortalPage = () => {
             </div>
             <div>
               <span className="label-sm">Authorized Office Location</span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#059669', fontWeight: 500 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#22C55E', fontWeight: 500 }}>
                 <ShieldCheck size={13} /> Bengaluru, Karnataka, India
               </div>
             </div>
@@ -227,9 +227,9 @@ const EmployeePortalPage = () => {
             style={{
               padding: '10px 14px',
               borderRadius: 8,
-              background: policy?.isWithinLoginWindow ? '#ECFDF5' : '#FFFBEB',
-              border: `1px solid ${policy?.isWithinLoginWindow ? '#A7F3D0' : '#FDE68A'}`,
-              color: policy?.isWithinLoginWindow ? '#065F46' : '#92400E',
+              background: policy?.isWithinLoginWindow ? 'rgba(34, 197, 94, 0.15)' : 'rgba(245, 158, 11, 0.15)',
+              border: `1px solid ${policy?.isWithinLoginWindow ? 'rgba(34, 197, 94, 0.35)' : 'rgba(245, 158, 11, 0.35)'}`,
+              color: policy?.isWithinLoginWindow ? '#22C55E' : '#F59E0B',
               fontSize: 12.5,
               display: 'flex',
               alignItems: 'center',
@@ -238,12 +238,12 @@ const EmployeePortalPage = () => {
           >
             {policy?.isWithinLoginWindow ? (
               <>
-                <CheckCircle size={16} color="#059669" />
+                <CheckCircle size={16} color="#22C55E" />
                 <span>Morning employee login permission window is currently <strong>ACTIVE</strong>.</span>
               </>
             ) : (
               <>
-                <Clock size={16} color="#2563EB" />
+                <Clock size={16} color="#38BDF8" />
                 <span>Notice: Official morning employee login window is <strong>10:00 AM to 10:30 AM IST</strong>. Logins outside this window trigger security notifications.</span>
               </>
             )}
@@ -258,9 +258,9 @@ const EmployeePortalPage = () => {
             padding: '10px 16px',
             borderRadius: 8,
             marginBottom: 16,
-            background: fileMessage.type === 'success' ? '#ECFDF5' : '#FEF2F2',
-            border: `1px solid ${fileMessage.type === 'success' ? '#A7F3D0' : '#FECACA'}`,
-            color: fileMessage.type === 'success' ? '#065F46' : '#991B1B',
+            background: fileMessage.type === 'success' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+            border: `1px solid ${fileMessage.type === 'success' ? 'rgba(34, 197, 94, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`,
+            color: fileMessage.type === 'success' ? '#22C55E' : '#EF4444',
             fontSize: 13,
             display: 'flex',
             justifyContent: 'space-between',
@@ -278,7 +278,7 @@ const EmployeePortalPage = () => {
       )}
 
       {/* Tabs navigation */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 16, borderBottom: '1px solid var(--line, #E5E7EB)', paddingBottom: 10 }}>
+      <div style={{ display: 'flex', gap: 8, marginBottom: 16, borderBottom: '1px solid var(--line)', paddingBottom: 10 }}>
         <button
           className={`btn ${activeTab === 'files' ? 'btn-primary' : 'btn-outline'}`}
           onClick={() => setActiveTab('files')}
@@ -333,28 +333,28 @@ const EmployeePortalPage = () => {
                         fontSize: 10.5,
                         background:
                           f.sensitivityLevel === 'public'
-                            ? '#F0F9FF'
+                            ? 'rgba(56, 189, 248, 0.14)'
                             : f.sensitivityLevel === 'internal'
-                            ? '#ECFDF5'
+                            ? 'rgba(45, 212, 191, 0.14)'
                             : f.sensitivityLevel === 'confidential'
-                            ? '#FFF7ED'
-                            : '#FEF2F2',
+                            ? 'rgba(245, 158, 11, 0.14)'
+                            : 'rgba(239, 68, 68, 0.18)',
                         color:
                           f.sensitivityLevel === 'public'
-                            ? '#0369A1'
+                            ? '#38BDF8'
                             : f.sensitivityLevel === 'internal'
-                            ? '#047857'
+                            ? '#2DD4BF'
                             : f.sensitivityLevel === 'confidential'
-                            ? '#C2410C'
-                            : '#B91C1C',
+                            ? '#F59E0B'
+                            : '#EF4444',
                         border: `1px solid ${
                           f.sensitivityLevel === 'public'
-                            ? '#BAE6FD'
+                            ? 'rgba(56, 189, 248, 0.35)'
                             : f.sensitivityLevel === 'internal'
-                            ? '#A7F3D0'
+                            ? 'rgba(45, 212, 191, 0.35)'
                             : f.sensitivityLevel === 'confidential'
-                            ? '#FED7AA'
-                            : '#FECACA'
+                            ? 'rgba(245, 158, 11, 0.35)'
+                            : 'rgba(239, 68, 68, 0.4)'
                         }`,
                       }}
                     >
@@ -394,16 +394,16 @@ const EmployeePortalPage = () => {
             <div
               style={{
                 marginTop: 20,
-                border: '1px solid var(--line, #E5E7EB)',
+                border: '1px solid var(--line)',
                 borderRadius: 8,
-                background: '#FFFFFF',
+                background: 'var(--bg-card)',
                 padding: 16,
                 boxShadow: 'var(--shadow-card)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                 <div style={{ fontWeight: 600, fontSize: 14, color: 'var(--text-hi)' }}>
-                  📄 Previewing: <span className="mono">{selectedFile.fileName}</span>
+                  📄 Previewing: <span className="mono" style={{ color: 'var(--signal-cyan)' }}>{selectedFile.fileName}</span>
                 </div>
                 <button
                   className="btn btn-outline"
@@ -415,15 +415,15 @@ const EmployeePortalPage = () => {
               </div>
               <pre
                 style={{
-                  background: '#F8FAFC',
-                  border: '1px solid #E5E7EB',
+                  background: '#101B2D',
+                  border: '1px solid var(--line)',
                   padding: 14,
                   borderRadius: 6,
                   fontSize: 12,
                   maxHeight: 220,
                   overflowY: 'auto',
                   fontFamily: 'monospace',
-                  color: '#26374A',
+                  color: 'var(--signal-cyan)',
                   whiteSpace: 'pre-wrap',
                 }}
               >
@@ -463,9 +463,9 @@ const EmployeePortalPage = () => {
                     <span
                       className="badge"
                       style={{
-                        background: l.loginStatus === 'success' ? '#ECFDF5' : '#FEF2F2',
-                        color: l.loginStatus === 'success' ? '#047857' : '#B91C1C',
-                        border: `1px solid ${l.loginStatus === 'success' ? '#A7F3D0' : '#FECACA'}`,
+                        background: l.loginStatus === 'success' ? 'rgba(34, 197, 94, 0.14)' : 'rgba(239, 68, 68, 0.18)',
+                        color: l.loginStatus === 'success' ? '#22C55E' : '#EF4444',
+                        border: `1px solid ${l.loginStatus === 'success' ? 'rgba(34, 197, 94, 0.35)' : 'rgba(239, 68, 68, 0.4)'}`,
                         fontSize: 11,
                       }}
                     >
@@ -477,11 +477,11 @@ const EmployeePortalPage = () => {
                   <td style={{ fontSize: 11.5 }}>{l.device}</td>
                   <td>
                     {l.isTimeUnauthorized ? (
-                      <span className="badge" style={{ background: '#FFFBEB', color: '#B45309', border: '1px solid #FDE68A', fontSize: 10.5 }}>
+                      <span className="badge" style={{ background: 'rgba(245, 158, 11, 0.14)', color: '#F59E0B', border: '1px solid rgba(245, 158, 11, 0.35)', fontSize: 10.5 }}>
                         Outside Window
                       </span>
                     ) : (
-                      <span className="badge" style={{ background: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', fontSize: 10.5 }}>
+                      <span className="badge" style={{ background: 'rgba(34, 197, 94, 0.14)', color: '#22C55E', border: '1px solid rgba(34, 197, 94, 0.35)', fontSize: 10.5 }}>
                         Compliant
                       </span>
                     )}
@@ -538,22 +538,22 @@ const EmployeePortalPage = () => {
                         fontSize: 10.5,
                         background:
                           f.sensitivityLevel === 'confidential'
-                            ? '#FFF7ED'
+                            ? 'rgba(245, 158, 11, 0.14)'
                             : f.sensitivityLevel === 'restricted'
-                            ? '#FEF2F2'
-                            : '#F0F9FF',
+                            ? 'rgba(239, 68, 68, 0.18)'
+                            : 'rgba(56, 189, 248, 0.14)',
                         color:
                           f.sensitivityLevel === 'confidential'
-                            ? '#C2410C'
+                            ? '#F59E0B'
                             : f.sensitivityLevel === 'restricted'
-                            ? '#B91C1C'
-                            : '#0369A1',
+                            ? '#EF4444'
+                            : '#38BDF8',
                         border: `1px solid ${
                           f.sensitivityLevel === 'confidential'
-                            ? '#FED7AA'
+                            ? 'rgba(245, 158, 11, 0.35)'
                             : f.sensitivityLevel === 'restricted'
-                            ? '#FECACA'
-                            : '#BAE6FD'
+                            ? 'rgba(239, 68, 68, 0.4)'
+                            : 'rgba(56, 189, 248, 0.35)'
                         }`,
                       }}
                     >

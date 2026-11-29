@@ -42,7 +42,7 @@ const LoginActivityPage = () => {
             <button
               className="btn"
               style={{
-                background: filter === 'permitted_window' ? 'rgba(51, 230, 201, 0.15)' : undefined,
+                background: filter === 'permitted_window' ? 'rgba(56, 189, 248, 0.18)' : undefined,
                 borderColor: filter === 'permitted_window' ? 'var(--signal-cyan)' : undefined,
                 color: filter === 'permitted_window' ? 'var(--signal-cyan)' : undefined,
               }}
@@ -53,9 +53,9 @@ const LoginActivityPage = () => {
             <button
               className="btn"
               style={{
-                background: filter === 'outside_window' ? '#FFFBEB' : undefined,
+                background: filter === 'outside_window' ? 'rgba(245, 158, 11, 0.18)' : undefined,
                 borderColor: filter === 'outside_window' ? '#F59E0B' : undefined,
-                color: filter === 'outside_window' ? '#B45309' : undefined,
+                color: filter === 'outside_window' ? '#F59E0B' : undefined,
               }}
               onClick={() => setFilter('outside_window')}
             >
@@ -64,9 +64,9 @@ const LoginActivityPage = () => {
             <button
               className="btn"
               style={{
-                background: filter === 'unauthorized_location' ? '#FEF2F2' : undefined,
-                borderColor: filter === 'unauthorized_location' ? '#DC2626' : undefined,
-                color: filter === 'unauthorized_location' ? '#DC2626' : undefined,
+                background: filter === 'unauthorized_location' ? 'rgba(239, 68, 68, 0.18)' : undefined,
+                borderColor: filter === 'unauthorized_location' ? '#EF4444' : undefined,
+                color: filter === 'unauthorized_location' ? '#EF4444' : undefined,
               }}
               onClick={() => setFilter('unauthorized_location')}
             >
@@ -75,9 +75,9 @@ const LoginActivityPage = () => {
             <button
               className="btn"
               style={{
-                background: filter === 'suspicious' ? '#FFF7ED' : undefined,
-                borderColor: filter === 'suspicious' ? '#EA580C' : undefined,
-                color: filter === 'suspicious' ? '#C2410C' : undefined,
+                background: filter === 'suspicious' ? 'rgba(249, 115, 22, 0.18)' : undefined,
+                borderColor: filter === 'suspicious' ? '#F97316' : undefined,
+                color: filter === 'suspicious' ? '#F97316' : undefined,
               }}
               onClick={() => setFilter('suspicious')}
             >
@@ -86,9 +86,9 @@ const LoginActivityPage = () => {
             <button
               className="btn"
               style={{
-                background: filter === 'failed' ? '#FEF2F2' : undefined,
-                borderColor: filter === 'failed' ? '#DC2626' : undefined,
-                color: filter === 'failed' ? '#DC2626' : undefined,
+                background: filter === 'failed' ? 'rgba(239, 68, 68, 0.18)' : undefined,
+                borderColor: filter === 'failed' ? '#EF4444' : undefined,
+                color: filter === 'failed' ? '#EF4444' : undefined,
               }}
               onClick={() => setFilter('failed')}
             >
@@ -130,9 +130,9 @@ const LoginActivityPage = () => {
                       padding: '2px 6px',
                       borderRadius: 4,
                       fontFamily: 'var(--font-mono)',
-                      background: e.loginStatus === 'success' ? '#ECFDF5' : '#FEF2F2',
-                      color: e.loginStatus === 'success' ? '#047857' : '#DC2626',
-                      border: `1px solid ${e.loginStatus === 'success' ? '#A7F3D0' : '#FECACA'}`,
+                      background: e.loginStatus === 'success' ? 'rgba(34, 197, 94, 0.14)' : 'rgba(239, 68, 68, 0.18)',
+                      color: e.loginStatus === 'success' ? '#22C55E' : '#EF4444',
+                      border: `1px solid ${e.loginStatus === 'success' ? 'rgba(34, 197, 94, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`,
                     }}
                   >
                     {e.eventType === 'logout' ? 'LOGOUT' : e.loginStatus.toUpperCase()}
@@ -142,7 +142,7 @@ const LoginActivityPage = () => {
                   {e.isTimeUnauthorized ? (
                     <span
                       className="badge"
-                      style={{ background: '#FFFBEB', color: '#B45309', border: '1px solid #FDE68A', fontSize: 10.5 }}
+                      style={{ background: 'rgba(245, 158, 11, 0.14)', color: '#F59E0B', border: '1px solid rgba(245, 158, 11, 0.35)', fontSize: 10.5 }}
                       title={`Expected: ${e.expectedTimeWindow || '10:00 AM–10:30 AM'}\nActual: ${e.actualLoginTime || e.time}`}
                     >
                       OUTSIDE WINDOW ({e.actualLoginTime || e.time})
@@ -150,7 +150,7 @@ const LoginActivityPage = () => {
                   ) : e.timePolicyStatus === 'permitted_window' ? (
                     <span
                       className="badge"
-                      style={{ background: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', fontSize: 10.5 }}
+                      style={{ background: 'rgba(34, 197, 94, 0.14)', color: '#22C55E', border: '1px solid rgba(34, 197, 94, 0.35)', fontSize: 10.5 }}
                     >
                       ✓ 10:00–10:30 AM
                     </span>

@@ -31,10 +31,11 @@ const LocationActivityPage = () => {
                 <td className="mono-cell">{l.count}</td>
                 <td className="mono-cell" style={{ color: l.suspicious > 0 ? 'var(--sev-critical)' : 'var(--text-mid)' }}>{l.suspicious}</td>
                 <td>
-                  <div style={{ background: '#E5E7EB', borderRadius: 4, height: 8, overflow: 'hidden' }}>
+                  <div style={{ background: '#101B2D', borderRadius: 4, height: 8, overflow: 'hidden', border: '1px solid #26364D' }}>
                     <div style={{
                       width: `${(l.count / maxCount) * 100}%`, height: '100%',
-                      background: l.suspicious > 0 ? 'var(--sev-critical)' : 'var(--primary-hover)',
+                      background: l.suspicious > 0 ? 'var(--sev-critical)' : 'var(--signal-cyan)',
+                      boxShadow: l.suspicious > 0 ? '0 0 8px rgba(239, 68, 68, 0.5)' : '0 0 8px rgba(56, 189, 248, 0.5)',
                     }} />
                   </div>
                 </td>

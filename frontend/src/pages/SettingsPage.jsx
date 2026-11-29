@@ -143,9 +143,9 @@ const SettingsPage = () => {
               borderRadius: 6,
               marginBottom: 16,
               fontSize: 12.5,
-              background: policyBanner.type === 'success' ? '#ECFDF5' : '#FEF2F2',
-              border: `1px solid ${policyBanner.type === 'success' ? '#A7F3D0' : '#FECACA'}`,
-              color: policyBanner.type === 'success' ? '#065F46' : '#991B1B',
+              background: policyBanner.type === 'success' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+              border: `1px solid ${policyBanner.type === 'success' ? 'rgba(34, 197, 94, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`,
+              color: policyBanner.type === 'success' ? '#22C55E' : '#EF4444',
               display: 'flex',
               alignItems: 'center',
               gap: 8,
@@ -358,9 +358,9 @@ const SettingsPage = () => {
             <span
               className="badge"
               style={{
-                background: smtpStatus.configured ? '#ECFDF5' : '#FEF2F2',
-                color: smtpStatus.configured ? '#047857' : '#B91C1C',
-                border: `1px solid ${smtpStatus.configured ? '#A7F3D0' : '#FECACA'}`,
+                background: smtpStatus.configured ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                color: smtpStatus.configured ? '#22C55E' : '#EF4444',
+                border: `1px solid ${smtpStatus.configured ? 'rgba(34, 197, 94, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`,
                 fontSize: 11,
               }}
             >
@@ -377,8 +377,8 @@ const SettingsPage = () => {
         {smtpStatus && (
           <div
             style={{
-              background: '#FFFFFF',
-              border: '1px solid var(--line, #E5E7EB)',
+              background: '#101B2D',
+              border: '1px solid var(--line)',
               borderRadius: 8,
               padding: 14,
               marginBottom: 16,
@@ -389,7 +389,7 @@ const SettingsPage = () => {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
               <div>
                 <span className="label-sm">SMTP Server Host</span>
-                <div className="mono" style={{ color: '#2563EB' }}>{smtpStatus.host}:{smtpStatus.port}</div>
+                <div className="mono" style={{ color: 'var(--signal-cyan)' }}>{smtpStatus.host}:{smtpStatus.port}</div>
               </div>
               <div>
                 <span className="label-sm">Sender Account</span>
@@ -406,7 +406,7 @@ const SettingsPage = () => {
             </div>
 
             {smtpStatus.host?.includes('gmail') && (
-              <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--line, #E5E7EB)', fontSize: 12, color: 'var(--text-mid)' }}>
+              <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--line)', fontSize: 12, color: 'var(--text-mid)' }}>
                 ℹ️ <strong>Gmail Note:</strong> Google accounts require a 16-character <strong>App Password</strong> with 2-Step Verification enabled.
                 Current password is <strong>{smtpStatus.passLength} characters</strong> {smtpStatus.isGmailAppPassFormat ? '✓ (Valid App Password format)' : '⚠️ (Expected 16 characters)'}.
                 Manage App Passwords at{' '}
@@ -414,7 +414,7 @@ const SettingsPage = () => {
                   href="https://myaccount.google.com/apppasswords"
                   target="_blank"
                   rel="noreferrer"
-                  style={{ color: '#2563EB', textDecoration: 'underline' }}
+                  style={{ color: '#38BDF8', textDecoration: 'underline' }}
                 >
                   myaccount.google.com/apppasswords
                 </a>.
@@ -458,9 +458,9 @@ const SettingsPage = () => {
               padding: 12,
               borderRadius: 6,
               fontSize: 12.5,
-              background: testResult.success ? '#ECFDF5' : '#FEF2F2',
-              border: `1px solid ${testResult.success ? '#A7F3D0' : '#FECACA'}`,
-              color: testResult.success ? '#065F46' : '#991B1B',
+              background: testResult.success ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+              border: `1px solid ${testResult.success ? 'rgba(34, 197, 94, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`,
+              color: testResult.success ? '#22C55E' : '#EF4444',
             }}
           >
             <strong>{testResult.success ? '✅ Success: ' : '❌ Delivery Failed: '}</strong>
@@ -476,7 +476,7 @@ const SettingsPage = () => {
                   href={testResult.previewUrl}
                   target="_blank"
                   rel="noreferrer"
-                  style={{ color: '#2563EB', textDecoration: 'underline', fontWeight: 600 }}
+                  style={{ color: '#38BDF8', textDecoration: 'underline', fontWeight: 600 }}
                 >
                   Open Delivered Security Email in Web Preview &rarr;
                 </a>
