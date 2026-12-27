@@ -6,13 +6,13 @@ const getBaseURL = () => {
     return import.meta.env.VITE_API_URL.trim();
   }
 
-  // 2. Running in browser on a deployed domain (Vercel, Render, etc.)
+  // 2. Running in browser on a deployed domain (Vercel, etc.) when VITE_API_URL is unset
   if (
     typeof window !== 'undefined' &&
     window.location.hostname !== 'localhost' &&
     window.location.hostname !== '127.0.0.1'
   ) {
-    return '/api';
+    return 'https://ai-uba-project.onrender.com/api';
   }
 
   // 3. Local development fallback (matches backend default PORT 5050)

@@ -12,7 +12,7 @@ const getSocketURL = () => {
     window.location.hostname !== 'localhost' &&
     window.location.hostname !== '127.0.0.1'
   ) {
-    return window.location.origin;
+    return 'https://ai-uba-project.onrender.com';
   }
   return 'http://localhost:5050';
 };
