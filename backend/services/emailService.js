@@ -447,7 +447,7 @@ const sendAlertEmail = async (alert) => {
 
     let hint = '';
     if (err.code === 'EAUTH') {
-      hint = 'Authentication rejected. If using Gmail, ensure 2-Step Verification is active and generate a 16-character App Password at https://myaccount.google.com/apppasswords.';
+      hint = 'Google rejected the SMTP credentials (535-5.7.8 BadCredentials). If this App Password used to work, it may have been revoked or invalidated after a password/2FA change. Enable 2-Step Verification and generate a fresh 16-character App Password at https://myaccount.google.com/apppasswords, update SMTP_PASS in backend/.env, and restart the backend.';
     } else if (/self-signed|certificate/i.test(err.message)) {
       hint = 'TLS certificate interception detected. Setting SMTP_ALLOW_SELF_SIGNED=true in backend/.env allows connection through antivirus or corporate firewalls.';
     } else if (['ETIMEDOUT', 'ECONNECTION', 'ESOCKET', 'EDNS'].includes(err.code)) {
@@ -563,7 +563,7 @@ const sendTestEmail = async (overrideRecipient = null) => {
   } catch (err) {
     let hint = '';
     if (err.code === 'EAUTH') {
-      hint = 'Google rejected the username or password. You must use a 16-character Google App Password (not your personal Google account password). Go to https://myaccount.google.com/apppasswords.';
+      hint = 'Google rejected the username or App Password (535-5.7.8 BadCredentials). If it worked previously, it was likely revoked or invalidated. Generate a new 16-character App Password at https://myaccount.google.com/apppasswords, update SMTP_PASS in backend/.env, and restart the backend.';
     } else if (/self-signed|certificate/i.test(err.message)) {
       hint = 'Antivirus or network TLS interception detected. Set SMTP_ALLOW_SELF_SIGNED=true in backend/.env.';
     } else if (['ETIMEDOUT', 'ECONNECTION', 'ESOCKET', 'EDNS'].includes(err.code)) {
@@ -587,12 +587,13 @@ const getSmtpStatus = () => {
   const service = readEnv('SMTP_SERVICE') || (readEnv('SMTP_HOST')?.includes('ethereal') ? 'ethereal' : 'standard');
   const user = readEnv('SMTP_USER');
   const host = readEnv('SMTP_HOST') || 'smtp.gmail.com';
-  const port = Number(readEnv('SMTP_PORT')) || 587;
-  const secure = readEnv('SMTP_SECURE') === 'true' || port === 465;
+  const port = Number(readEnv('SMTP_PORT')) || (host.includes('gmail') ? 587 : 465);
+  const secureSetting = readEnv('SMTP_SECURE');
+  const secure = secureSetting !== undefined ? secureSetting === 'true' : port === 465;
   const recipient = readEnv('ALERT_EMAIL_TO');
   const hasPass = Boolean(readEnv('SMTP_PASS'));
   const passLength = (readEnv('SMTP_PASS') || '').replace(/\s+/g, '').length;
-  const allowSelfSigned = readEnv('SMTP_ALLOW_SELF_SIGNED') === 'true';
+  const allowSelfSigned = readEnv('SMTP_ALLOW_SELF_SIGNED') !== 'false';
 
   return {
     configured: Boolean(user && hasPass) || service === 'ethereal',
